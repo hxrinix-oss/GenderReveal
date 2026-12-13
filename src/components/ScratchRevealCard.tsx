@@ -8,6 +8,7 @@ import React, {
 import { RotateCcw, Eye } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { BotanicalFlowerSprig, SmallRibbonMotif } from "./RibbonFloralArt";
+import girlLambImg from "../assets/images/baby_sheep_girl_1796909672254.jpg";
 
 interface ScratchRevealCardProps {
   coupleNames: string;
@@ -15,7 +16,7 @@ interface ScratchRevealCardProps {
   onBack: () => void;
 }
 
-const GIRL_LAMB_SRC = "../assets/images/baby_sheep_girl_1796909672254.jpg";
+const GIRL_LAMB_SRC = girlLambImg;
 const REVEAL_THRESHOLD = 0.42;
 
 interface PetalParticle {
