@@ -8,8 +8,8 @@ import {
 } from "./components/RibbonFloralArt";
 import { ScratchRevealCard } from "./components/ScratchRevealCard";
 
-const COUPLE_PHOTO_ONE = "/src/assets/images/couple2.jpg";
-const COUPLE_PHOTO_TWO = "/src/assets/images/couple7.jpg";
+const COUPLE_PHOTO_ONE = "./assets/images/couple2.jpg";
+const COUPLE_PHOTO_TWO = "./assets/images/couple7.jpg";
 
 const COUPLE_NAMES = "대일 & 하나";
 const BABY_SUBTITLE = "양띠 아기 · 복덩이";
