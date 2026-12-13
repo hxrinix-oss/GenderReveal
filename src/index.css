@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-display: "Cormorant Garamond", "Gowun Batang", Georgia, serif;
+  --font-serif-kr: "Gowun Batang", "Cormorant Garamond", Georgia, serif;
+  --color-paper: #f4efea;
+  --color-paper-soft: #faf7f3;
+  --color-paper-deep: #e8e0d6;
+  --color-ink: #1f1c1a;
+  --color-ink-muted: #6b625b;
+  --color-boy: #7fb3d5;
+  --color-boy-soft: #edf5fb;
+  --color-boy-deep: #3d759c;
+  --color-girl: #e598ab;
+  --color-girl-soft: #fdf1f4;
+  --color-girl-deep: #b55770;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif-kr);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-display);
+}
+
+.font-editorial-kr {
+  font-family: var(--font-serif-kr);
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translateY(-10px) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(340px) rotate(220deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: floatPetal var(--petal-duration, 3.2s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal {
+    animation: none;
+    opacity: 0;
+  }
+}
