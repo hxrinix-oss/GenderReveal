@@ -1,7 +1,13 @@
-import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {RotateCcw, Eye} from 'lucide-react';
-import {motion, AnimatePresence} from 'motion/react';
-import {BotanicalFlowerSprig, SmallRibbonMotif} from './RibbonFloralArt';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { RotateCcw, Eye } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { BotanicalFlowerSprig, SmallRibbonMotif } from "./RibbonFloralArt";
 
 interface ScratchRevealCardProps {
   coupleNames: string;
@@ -9,7 +15,7 @@ interface ScratchRevealCardProps {
   onBack: () => void;
 }
 
-const GIRL_LAMB_SRC = '/src/assets/images/baby_sheep_girl_1796909672254.jpg';
+const GIRL_LAMB_SRC = "../assets/images/baby_sheep_girl_1796909672254.jpg";
 const REVEAL_THRESHOLD = 0.42;
 
 interface PetalParticle {
@@ -30,9 +36,12 @@ export function ScratchRevealCard({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isDrawingRef = useRef(false);
-  const lastPointRef = useRef<{x: number; y: number} | null>(null);
+  const lastPointRef = useRef<{ x: number; y: number } | null>(null);
   const lastCheckTimeRef = useRef(0);
-  const canvasSizeRef = useRef<{width: number; height: number}>({width: 0, height: 0});
+  const canvasSizeRef = useRef<{ width: number; height: number }>({
+    width: 0,
+    height: 0,
+  });
 
   const [isRevealed, setIsRevealed] = useState(false);
   const [hasScratched, setHasScratched] = useState(false);
@@ -41,8 +50,8 @@ export function ScratchRevealCard({
   const [resetCount, setResetCount] = useState(0);
 
   const celebrationPetals = useMemo<PetalParticle[]>(() => {
-    const palette = ['#EDAAC0', '#F7CAD8', '#D67B96', '#FCEBF0'];
-    return Array.from({length: 22}, (_, idx) => ({
+    const palette = ["#EDAAC0", "#F7CAD8", "#D67B96", "#FCEBF0"];
+    return Array.from({ length: 22 }, (_, idx) => ({
       id: idx,
       left: `${4 + ((idx * 17) % 92)}%`,
       delay: `${(idx % 6) * 0.16}s`,
@@ -67,27 +76,27 @@ export function ScratchRevealCard({
 
     canvas.width = cssW * dpr;
     canvas.height = cssH * dpr;
-    canvasSizeRef.current = {width: cssW, height: cssH};
+    canvasSizeRef.current = { width: cssW, height: cssH };
 
-    const ctx = canvas.getContext('2d', {willReadFrequently: true});
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
     ctx.save();
     ctx.scale(dpr, dpr);
-    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalCompositeOperation = "source-over";
 
     // Luxury pearl-champagne lottery foil gradient
     const grad = ctx.createLinearGradient(0, 0, cssW, cssH);
-    grad.addColorStop(0, '#DDD5CC');
-    grad.addColorStop(0.28, '#EBE5DD');
-    grad.addColorStop(0.54, '#D0C7BC');
-    grad.addColorStop(0.8, '#E6DFD6');
-    grad.addColorStop(1, '#CFC5B9');
+    grad.addColorStop(0, "#DDD5CC");
+    grad.addColorStop(0.28, "#EBE5DD");
+    grad.addColorStop(0.54, "#D0C7BC");
+    grad.addColorStop(0.8, "#E6DFD6");
+    grad.addColorStop(1, "#CFC5B9");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, cssW, cssH);
 
     // Subtle brushed foil shimmer lines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
     ctx.lineWidth = 1;
     for (let i = -cssH; i < cssW + cssH; i += 9) {
       ctx.beginPath();
@@ -100,19 +109,20 @@ export function ScratchRevealCard({
     for (let i = 0; i < 420; i++) {
       const px = (((i * 73) % 997) / 997) * cssW;
       const py = (((i * 191) % 991) / 991) * cssH;
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(92,80,70,0.08)';
+      ctx.fillStyle =
+        i % 2 === 0 ? "rgba(255,255,255,0.28)" : "rgba(92,80,70,0.08)";
       ctx.fillRect(px, py, 1.5, 1.5);
     }
 
     // Inner hairline foil border
-    ctx.strokeStyle = 'rgba(72, 62, 54, 0.2)';
+    ctx.strokeStyle = "rgba(72, 62, 54, 0.2)";
     ctx.lineWidth = 1;
     ctx.strokeRect(12, 12, cssW - 24, cssH - 24);
 
     // Subtle decorative bow silhouette in center of foil
     const cx = cssW / 2;
     const cy = cssH / 2 - 22;
-    ctx.strokeStyle = 'rgba(54, 46, 40, 0.42)';
+    ctx.strokeStyle = "rgba(54, 46, 40, 0.42)";
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.moveTo(cx - 2, cy);
@@ -125,20 +135,20 @@ export function ScratchRevealCard({
     ctx.lineTo(cx + 16, cy + 24);
     ctx.stroke();
 
-    ctx.fillStyle = 'rgba(42, 36, 32, 0.5)';
+    ctx.fillStyle = "rgba(42, 36, 32, 0.5)";
     ctx.beginPath();
     ctx.arc(cx, cy + 3, 3.5, 0, Math.PI * 2);
     ctx.fill();
 
     // Editorial prompt text on foil
-    ctx.fillStyle = '#332C27';
-    ctx.textAlign = 'center';
+    ctx.fillStyle = "#332C27";
+    ctx.textAlign = "center";
     ctx.font = 'italic 500 22px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Scratch Here', cx, cy + 52);
+    ctx.fillText("Scratch Here", cx, cy + 52);
 
-    ctx.fillStyle = '#574E47';
+    ctx.fillStyle = "#574E47";
     ctx.font = '400 13px "Gowun Batang", serif';
-    ctx.fillText('손가락으로 천천히 문질러 긁어보세요', cx, cy + 78);
+    ctx.fillText("손가락으로 천천히 문질러 긁어보세요", cx, cy + 78);
 
     ctx.restore();
   }, []);
@@ -155,7 +165,10 @@ export function ScratchRevealCard({
         const nextW = Math.round(entry.contentRect.width);
         const nextH = Math.round(entry.contentRect.height);
         const prev = canvasSizeRef.current;
-        if (Math.abs(nextW - prev.width) > 16 || Math.abs(nextH - prev.height) > 16) {
+        if (
+          Math.abs(nextW - prev.width) > 16 ||
+          Math.abs(nextH - prev.height) > 16
+        ) {
           paintFoilLayer();
         }
       }
@@ -167,10 +180,10 @@ export function ScratchRevealCard({
   const computeClearedRatio = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return 0;
-    const ctx = canvas.getContext('2d', {willReadFrequently: true});
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return 0;
 
-    const {width, height} = canvas;
+    const { width, height } = canvas;
     if (width === 0 || height === 0) return 0;
 
     const imgData = ctx.getImageData(0, 0, width, height).data;
@@ -192,10 +205,10 @@ export function ScratchRevealCard({
   }, []);
 
   const scratchSegment = useCallback(
-    (from: {x: number; y: number}, to: {x: number; y: number}) => {
+    (from: { x: number; y: number }, to: { x: number; y: number }) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = canvas.getContext('2d', {willReadFrequently: true});
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
       if (!ctx) return;
 
       const dpr = canvas.width / Math.max(1, canvasSizeRef.current.width);
@@ -203,7 +216,7 @@ export function ScratchRevealCard({
 
       ctx.save();
       ctx.scale(dpr, dpr);
-      ctx.globalCompositeOperation = 'destination-out';
+      ctx.globalCompositeOperation = "destination-out";
 
       const dx = to.x - from.x;
       const dy = to.y - from.y;
@@ -215,10 +228,17 @@ export function ScratchRevealCard({
         const px = from.x + dx * t;
         const py = from.y + dy * t;
 
-        const brush = ctx.createRadialGradient(px, py, radius * 0.4, px, py, radius);
-        brush.addColorStop(0, 'rgba(0,0,0,1)');
-        brush.addColorStop(0.75, 'rgba(0,0,0,0.92)');
-        brush.addColorStop(1, 'rgba(0,0,0,0)');
+        const brush = ctx.createRadialGradient(
+          px,
+          py,
+          radius * 0.4,
+          px,
+          py,
+          radius
+        );
+        brush.addColorStop(0, "rgba(0,0,0,1)");
+        brush.addColorStop(0.75, "rgba(0,0,0,0.92)");
+        brush.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = brush;
         ctx.beginPath();
         ctx.arc(px, py, radius, 0, Math.PI * 2);
@@ -298,9 +318,9 @@ export function ScratchRevealCard({
 
   return (
     <motion.section
-      initial={{opacity: 0, y: 12}}
-      animate={{opacity: 1, y: 0}}
-      transition={{duration: 0.35, ease: [0.16, 1, 0.3, 1]}}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       className="w-full"
     >
       {/* Top navigation row inside reveal view */}
@@ -331,30 +351,30 @@ export function ScratchRevealCard({
         {/* Corner botanical sprigs */}
         <BotanicalFlowerSprig
           className="w-24 h-16 absolute top-2 left-2 opacity-65"
-          tint={isRevealed ? '#D67B96' : '#6B625B'}
+          tint={isRevealed ? "#D67B96" : "#6B625B"}
         />
         <BotanicalFlowerSprig
           className="w-24 h-16 absolute top-2 right-2 opacity-65"
           flip
-          tint={isRevealed ? '#D67B96' : '#6B625B'}
+          tint={isRevealed ? "#D67B96" : "#6B625B"}
         />
 
         {/* Card Header */}
         <div className="relative z-10 text-center pt-2 pb-4">
           <SmallRibbonMotif
             className="w-12 h-7 mx-auto mb-2"
-            color={isRevealed ? '#B55770' : '#1F1C1A'}
+            color={isRevealed ? "#B55770" : "#1F1C1A"}
           />
           <p className="text-xs tracking-[0.18em] text-[#6B625B] uppercase font-editorial">
             {coupleNames} · {babySubtitle}
           </p>
           <h2 className="mt-1 text-2xl sm:text-3xl font-editorial font-medium text-[#1F1C1A] [text-wrap:balance]">
-            {isRevealed ? "It's a Baby Girl" : 'Lucky Scratch Card'}
+            {isRevealed ? "It's a Baby Girl" : "Lucky Scratch Card"}
           </h2>
           <p className="mt-1 text-[13px] text-[#6B625B]">
             {isRevealed
-              ? '분홍빛 리본을 맨 사랑스러운 양띠 공주님이에요'
-              : '복권을 손끝으로 긁어 아기 양의 리본 색을 확인해보세요'}
+              ? "분홍빛 리본을 맨 사랑스러운 양띠 공주님이에요"
+              : "복권을 손끝으로 긁어 아기 양의 리본 색을 확인해보세요"}
           </p>
         </div>
 
@@ -363,8 +383,8 @@ export function ScratchRevealCard({
           ref={containerRef}
           className={`relative w-full aspect-square max-w-[340px] mx-auto rounded-2xl overflow-hidden border transition-colors duration-500 ${
             isRevealed
-              ? 'border-[#F0C2CF] bg-[#FEF5F8]'
-              : 'border-[#D5CCC1] bg-[#F4EFEA]'
+              ? "border-[#F0C2CF] bg-[#FEF5F8]"
+              : "border-[#D5CCC1] bg-[#F4EFEA]"
           }`}
         >
           {/* Underlying Pink Baby Sheep Illustration */}
@@ -380,7 +400,9 @@ export function ScratchRevealCard({
             ) : (
               <div className="w-full h-full rounded-xl flex flex-col items-center justify-center p-6 text-center bg-[#FDF1F4] text-[#B55770]">
                 <SmallRibbonMotif className="w-16 h-10 mb-3" color="#B55770" />
-                <p className="text-xl font-editorial font-medium">It's a Girl</p>
+                <p className="text-xl font-editorial font-medium">
+                  It's a Girl
+                </p>
                 <p className="text-sm mt-1">분홍색 아기 양 공주님</p>
               </div>
             )}
@@ -392,8 +414,11 @@ export function ScratchRevealCard({
               <motion.canvas
                 ref={canvasRef}
                 key={`scratch-canvas-${resetCount}`}
-                initial={{opacity: 1}}
-                exit={{opacity: 0, transition: {duration: 0.45, ease: [0.16, 1, 0.3, 1]}}}
+                initial={{ opacity: 1 }}
+                exit={{
+                  opacity: 0,
+                  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                }}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
@@ -406,7 +431,10 @@ export function ScratchRevealCard({
 
           {/* Celebratory Blush-Pink Petal & Ribbon Shower upon Reveal */}
           {isRevealed && (
-            <div className="absolute inset-0 pointer-events-none overflow-hidden z-30" aria-hidden="true">
+            <div
+              className="absolute inset-0 pointer-events-none overflow-hidden z-30"
+              aria-hidden="true"
+            >
               {celebrationPetals.map((petal) => (
                 <span
                   key={petal.id}
@@ -414,12 +442,18 @@ export function ScratchRevealCard({
                   style={
                     {
                       left: petal.left,
-                      width: petal.isRibbon ? `${petal.size * 1.3}px` : `${petal.size}px`,
-                      height: petal.isRibbon ? `${Math.max(4, petal.size * 0.45)}px` : `${petal.size}px`,
+                      width: petal.isRibbon
+                        ? `${petal.size * 1.3}px`
+                        : `${petal.size}px`,
+                      height: petal.isRibbon
+                        ? `${Math.max(4, petal.size * 0.45)}px`
+                        : `${petal.size}px`,
                       backgroundColor: petal.color,
-                      borderRadius: petal.isRibbon ? '2px' : '9999px 0 9999px 0',
+                      borderRadius: petal.isRibbon
+                        ? "2px"
+                        : "9999px 0 9999px 0",
                       animationDelay: petal.delay,
-                      '--petal-duration': petal.duration,
+                      "--petal-duration": petal.duration,
                     } as React.CSSProperties
                   }
                 />
@@ -436,11 +470,13 @@ export function ScratchRevealCard({
                 <div className="h-1 w-full bg-[#EAE2D8] rounded-full overflow-hidden">
                   <div
                     className="h-full bg-[#1F1C1A] transition-[width] duration-150 ease-out"
-                    style={{width: `${progressPct}%`}}
+                    style={{ width: `${progressPct}%` }}
                   />
                 </div>
                 <p className="mt-1.5 text-[12px] text-[#6B625B] tabular-nums">
-                  {hasScratched ? `스크래치 진행률 ${progressPct}%` : '위 복권 영역을 좌우로 문질러주세요'}
+                  {hasScratched
+                    ? `스크래치 진행률 ${progressPct}%`
+                    : "위 복권 영역을 좌우로 문질러주세요"}
                 </p>
               </div>
               <button
@@ -454,13 +490,15 @@ export function ScratchRevealCard({
             </div>
           ) : (
             <motion.div
-              initial={{opacity: 0, y: 8}}
-              animate={{opacity: 1, y: 0}}
-              transition={{duration: 0.4, ease: [0.16, 1, 0.3, 1]}}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-4"
             >
               <div className="inline-block w-full max-w-[340px] rounded-xl px-5 py-4 border bg-[#FDF1F4] border-[#F2C9D5] text-[#8E3C53]">
-                <p className="text-lg font-medium">아기 양 공주님이 찾아왔어요</p>
+                <p className="text-lg font-medium">
+                  아기 양 공주님이 찾아왔어요
+                </p>
                 <p className="text-xs mt-1 opacity-85">
                   따뜻한 마음으로 축복해 주셔서 진심으로 감사합니다
                 </p>
